@@ -38,10 +38,10 @@ header .contact a{color:#fff;}
 .price{font-size:19px; font-weight:800; color:var(--maroon);}
 .price small{font-size:13px; color:var(--muted); font-weight:400;}
 .note{font-size:12.5px; color:var(--muted);}
-.stepper{margin-top:auto; display:flex; align-items:center; gap:10px;}
+.stepper{margin-top:auto; display:flex; align-items:center; gap:6px; flex-wrap:wrap;}
 .stepper button{width:38px; height:38px; border-radius:50%; border:2px solid var(--maroon); background:#fff; color:var(--maroon); font-size:20px; font-weight:800; cursor:pointer; line-height:1;}
 .stepper button:disabled{opacity:.3; cursor:default;}
-.stepper .qty{min-width:64px; text-align:center; font-weight:800; font-size:16px;}
+.stepper .qty{min-width:92px; text-align:center; font-weight:800; font-size:14.5px;}
 .cart-icon-btn{flex:none; width:46px; height:38px; background:var(--maroon); color:#fff; border:none; border-radius:10px; font-size:19px; cursor:pointer; line-height:1;}
 .cart-icon-btn.added{background:var(--green);}
 .cart{background:#fff; border:1px solid var(--line); border-radius:16px; padding:16px; position:sticky; top:120px; max-height:calc(100vh - 140px); overflow-y:auto; box-shadow:0 4px 16px rgba(0,0,0,.08); scrollbar-width:thin;}
@@ -56,7 +56,7 @@ header .contact a{color:#fff;}
 .cart-item .nm small{display:block; color:var(--muted); font-size:12px;}
 .mini-step{display:flex; align-items:center; gap:6px;}
 .mini-step button{width:26px; height:26px; border-radius:50%; border:1.5px solid var(--maroon); background:#fff; color:var(--maroon); font-weight:800; cursor:pointer; font-size:15px; line-height:1;}
-.mini-step b{min-width:44px; text-align:center; font-size:13px;}
+.mini-step b{min-width:92px; text-align:center; font-size:12.5px;}
 .rm{background:none; border:none; color:var(--red); font-size:18px; cursor:pointer; padding:2px 4px;}
 .total-row{display:flex; justify-content:space-between; font-size:18px; font-weight:800; padding:12px 0 4px;}
 .total-row span:last-child{color:var(--maroon);}
@@ -147,17 +147,22 @@ function bnMoney(n){
   return parts.join(".").replace(/[0-9]/g, d => BN[d]);
 }
 function stepOf(p){ return (p.unit === "kg" || p.unit === "litre") ? 0.5 : 1; }
+const KG_WORDS = {0.5:"হাফ", 1:"এক", 1.5:"দেড়", 2:"দুই", 2.5:"আড়াই", 3:"তিন", 3.5:"সাড়ে তিন", 4:"চার", 4.5:"সাড়ে চার", 5:"পাঁচ", 5.5:"সাড়ে পাঁচ", 6:"ছয়", 6.5:"সাড়ে ছয়", 7:"সাত", 7.5:"সাড়ে সাত", 8:"আট", 8.5:"সাড়ে আট", 9:"নয়", 9.5:"সাড়ে নয়", 10:"দশ"};
+function kgLabel(q, unitWord){
+  if (KG_WORDS[q]) return KG_WORDS[q] + " " + unitWord;
+  return bn(q) + " " + unitWord;
+}
 function qtyLabel(p, q){
-  if (p.unit === "kg") return q === 0.5 ? "half kg" : (q + " kg");
-  if (p.unit === "litre") return q === 0.5 ? "half litre" : (q + " litre");
+  if (p.unit === "kg") return kgLabel(q, "কেজি");
+  if (p.unit === "litre") return kgLabel(q, "লিটার");
   if (p.unit === "100g") return (q * 100) + " গ্রাম";
   if (p.unit === "box") return "x " + bn(q) + " বক্স";
   if (p.unit === "cup") return "x " + bn(q) + " কাপ";
   return "x " + bn(q);
 }
 function qtyShort(p, q){
-  if (p.unit === "kg") return q === 0.5 ? "½ কেজি" : bn(q) + " কেজি";
-  if (p.unit === "litre") return q === 0.5 ? "½ লিটার" : bn(q) + " লিটার";
+  if (p.unit === "kg") return kgLabel(q, "কেজি");
+  if (p.unit === "litre") return kgLabel(q, "লিটার");
   if (p.unit === "100g") return (q * 100) + " গ্রাম";
   return bn(q) + (p.unitBn ? " " + p.unitBn : "");
 }
