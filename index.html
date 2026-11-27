@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>সাদিয়া'স ড্রিম ক্যাটারিং সার্ভিস — অর্ডার করুন</title>
+<style>
+:root{
+  --maroon:#7C2D12; --maroon-dark:#5F2109; --gold:#D97706; --gold-light:#FDE68A;
+  --cream:#FFF8ED; --card:#FFFFFF; --ink:#292524; --muted:#78716C;
+  --green:#14532D; --navy:#1E3A5F; --line:#E7D9B8; --red:#B91C1C;
+}
+*{box-sizing:border-box; margin:0; padding:0;}
+body{font-family:"Noto Sans Bengali","SolaimanLipi","Siyam Rupali",sans-serif; background:var(--cream); color:var(--ink);}
+header{background:linear-gradient(135deg,var(--maroon),#9A3412); color:#fff; padding:26px 16px 20px; text-align:center;}
+header h1{font-size:clamp(22px,4.5vw,34px); line-height:1.3;}
+header .sub{color:var(--gold-light); margin-top:6px; font-size:15px; font-weight:700;}
+header .contact{margin-top:8px; font-size:14px; opacity:.95;}
+header .contact a{color:#fff;}
+.fb-btn{display:inline-block; background:#1877F2; color:#fff !important; padding:5px 14px; border-radius:999px; font-weight:700; text-decoration:none; margin-top:10px; font-size:14px;}
+.toolbar{position:sticky; top:0; z-index:20; background:#fff; border-bottom:2px solid var(--line); padding:10px 16px; display:flex; flex-wrap:wrap; gap:10px; align-items:center; justify-content:center;}
+.toolbar input[type=search]{flex:1; min-width:200px; max-width:420px; padding:10px 14px; font-size:16px; border:2px solid var(--line); border-radius:999px; font-family:inherit; outline:none;}
+.toolbar input[type=search]:focus{border-color:var(--gold);}
+.tabs{display:flex; flex-wrap:wrap; gap:8px; justify-content:center;}
+.tab{border:2px solid var(--maroon); background:#fff; color:var(--maroon); border-radius:999px; padding:8px 14px; font-size:14px; font-weight:700; cursor:pointer; font-family:inherit;}
+.tab.active{background:var(--maroon); color:#fff;}
+.tab .n{opacity:.75; font-weight:400;}
+.layout{max-width:1280px; margin:0 auto; padding:18px 14px 120px; display:grid; grid-template-columns:1fr 350px; gap:20px; align-items:start;}
+.cat-head{grid-column:1/-1; margin:22px 0 4px; padding:10px 14px; border-radius:10px; color:#fff; font-size:19px; font-weight:700;}
+.cat-head.pitha{background:var(--maroon);} .cat-head.main{background:var(--green);} .cat-head.snack{background:var(--navy);}
+.cat-head span{font-weight:400; font-size:14px; opacity:.85;}
+.grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(240px,1fr)); gap:14px; grid-column:1/-1;}
+.card{background:var(--card); border:1px solid var(--line); border-radius:14px; padding:14px; display:flex; flex-direction:column; gap:8px; box-shadow:0 1px 3px rgba(0,0,0,.06);}
+.card.in-cart{border-color:var(--gold); box-shadow:0 0 0 2px var(--gold-light);}
+.card h3{font-size:16.5px; line-height:1.4;}
+.badge{align-self:flex-start; font-size:11.5px; font-weight:700; padding:3px 9px; border-radius:999px; color:#fff;}
+.badge.pitha{background:var(--maroon);} .badge.main{background:var(--green);} .badge.snack{background:var(--navy);}
+.price{font-size:19px; font-weight:800; color:var(--maroon);}
+.price small{font-size:13px; color:var(--muted); font-weight:400;}
+.note{font-size:12.5px; color:var(--muted);}
+.stepper{margin-top:auto; display:flex; align-items:center; gap:10px;}
+.stepper button{width:38px; height:38px; border-radius:50%; border:2px solid var(--maroon); background:#fff; color:var(--maroon); font-size:20px; font-weight:800; cursor:pointer; line-height:1;}
+.stepper button:disabled{opacity:.3; cursor:default;}
+.stepper .qty{min-width:64px; text-align:center; font-weight:800; font-size:16px;}
+.cart-icon-btn{flex:none; width:46px; height:38px; background:var(--maroon); color:#fff; border:none; border-radius:10px; font-size:19px; cursor:pointer; line-height:1;}
+.cart-icon-btn.added{background:var(--green);}
+.cart{background:#fff; border:1px solid var(--line); border-radius:16px; padding:16px; position:sticky; top:120px; max-height:calc(100vh - 140px); overflow-y:auto; box-shadow:0 4px 16px rgba(0,0,0,.08); scrollbar-width:thin;}
+.cart::-webkit-scrollbar{width:6px;}
+.cart::-webkit-scrollbar-thumb{background:#D6CDBF; border-radius:3px;}
+.cart h2{font-size:20px; color:var(--maroon); margin-bottom:4px;}
+.cart .empty{color:var(--muted); font-size:14px; padding:12px 0; text-align:center;}
+.cart-item{display:flex; gap:8px; align-items:center; padding:9px 0; border-bottom:1px dashed var(--line); font-size:14px;}
+.cart-item .nm{flex:1; line-height:1.35;}
+.cart-item .nm small{display:block; color:var(--muted); font-size:12px;}
+.mini-step{display:flex; align-items:center; gap:6px;}
+.mini-step button{width:26px; height:26px; border-radius:50%; border:1.5px solid var(--maroon); background:#fff; color:var(--maroon); font-weight:800; cursor:pointer; font-size:15px; line-height:1;}
+.mini-step b{min-width:44px; text-align:center; font-size:13px;}
+.rm{background:none; border:none; color:var(--red); font-size:18px; cursor:pointer; padding:2px 4px;}
+.total-row{display:flex; justify-content:space-between; font-size:18px; font-weight:800; padding:12px 0 4px;}
+.total-row span:last-child{color:var(--maroon);}
+.clear-btn{background:none; border:none; color:var(--red); cursor:pointer; font-size:13px; padding:4px 0; font-family:inherit;}
+form.checkout{margin-top:12px; display:flex; flex-direction:column; gap:10px; border-top:2px solid var(--line); padding-top:12px;}
+form.checkout h3{font-size:16px; color:var(--maroon);}
+form.checkout label{font-size:13.5px; font-weight:700;}
+form.checkout input, form.checkout textarea{width:100%; margin-top:4px; padding:10px 12px; font-size:15px; border:2px solid var(--line); border-radius:10px; font-family:inherit; outline:none;}
+form.checkout input:focus, form.checkout textarea:focus{border-color:var(--gold);}
+.order-btn{background:#25D366; color:#fff; border:none; border-radius:12px; padding:14px; font-size:17px; font-weight:800; cursor:pointer; font-family:inherit; margin-top:4px;}
+.order-btn:disabled{background:#A8A29E; cursor:default;}
+.hint{font-size:12.5px; color:var(--muted); text-align:center;}
+.fab{position:fixed; right:16px; bottom:16px; z-index:30; background:var(--maroon); color:#fff; border:none; border-radius:999px; padding:14px 20px; font-size:16px; font-weight:800; cursor:pointer; box-shadow:0 4px 14px rgba(0,0,0,.3); font-family:inherit; display:none;}
+.toast{position:fixed; left:50%; bottom:24px; transform:translateX(-50%); background:#292524; color:#fff; padding:10px 18px; border-radius:999px; font-size:14px; z-index:40; opacity:0; pointer-events:none; transition:opacity .25s;}
+.toast.show{opacity:1;}
+footer{text-align:center; color:var(--muted); font-size:13px; padding:20px 14px 40px;}
+@media (max-width:900px){
+  .layout{grid-template-columns:1fr; padding-bottom:140px;}
+  .cart{position:fixed; left:0; right:0; bottom:0; top:auto; z-index:35; max-height:82vh; overflow-y:auto; border-radius:18px 18px 0 0; display:none;}
+  .cart.open{display:block;}
+  .fab{display:block;}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>সাদিয়া'স ড্রিম ক্যাটারিং সার্ভিস</h1>
+  <div class="sub">খাবারের মূল্য তালিকা — অর্ডার করুন</div>
+  <div class="contact">বোষপাড়া, জামালপুর-২০০০ &nbsp;•&nbsp; মোবাইল: <a href="tel:+8801783999949">+880 1783-999949</a></div>
+  <div><a class="fb-btn" href="https://www.facebook.com/sadia.anwar.1612" target="_blank" rel="noopener">📘 Facebook-এ মেসেজ করুন</a></div>
+</header>
+
+<div class="toolbar">
+  <input type="search" id="search" placeholder="খুঁজুন… যেমন: পাটিসাপটা, বিরিয়ানি, মোমো" oninput="render()">
+  <div class="tabs" id="tabs"></div>
+</div>
+
+<div class="layout" id="layout">
+  <div id="products"></div>
+
+<aside class="cart" id="cartPanel">
+  <h2>🛒 আপনার কার্ট</h2>
+  <div id="cartItems"></div>
+  <div class="total-row"><span>মোট</span><span id="grandTotal">০ টাকা</span></div>
+  <button class="clear-btn" id="clearBtn" onclick="clearCart()">কার্ট খালি করুন</button>
+  <form class="checkout" id="checkoutForm" onsubmit="return confirmOrder(event)">
+    <h3>অর্ডারের তথ্য</h3>
+    <label>নাম *<input id="fName" type="text" placeholder="আপনার নাম" required></label>
+    <label>ডেলিভারি এড্রেস *<input id="fAddr" type="text" placeholder="বাসা/রোড, এলাকা" required></label>
+    <label>ফোন নাম্বার *<input id="fPhone" type="tel" placeholder="01XXXXXXXXX" required></label>
+    <label>ডেলিভারি নোট<textarea id="fNote" rows="2" placeholder="যেমন: বিকেল ৪টার মধ্যে দরকার"></textarea></label>
+    <button class="order-btn" id="orderBtn" type="submit">✅ WhatsApp-এ অর্ডার কনফার্ম করুন</button>
+    <div class="hint">কনফার্ম করলে আপনার অর্ডারটি WhatsApp মেসেজ হিসেবে চলে যাবে।</div>
+    <div class="hint">অথবা <a href="https://www.facebook.com/sadia.anwar.1612" target="_blank" rel="noopener">Facebook-এ মেসেজ করুন</a></div>
+  </form>
+</aside>
+</div>
+
+<button class="fab" id="fabBtn" onclick="toggleCart()">🛒 কার্ট দেখুন (<span id="fabCount">০</span>) • <span id="fabTotal">০ টাকা</span></button>
+<div class="toast" id="toast"></div>
+
+<footer>সাদিয়া'স ড্রিম ক্যাটারিং সার্ভিস • বোষপাড়া, জামালপুর-২০০০ • +880 1783-999949 • <a href="https://www.facebook.com/sadia.anwar.1612" target="_blank" rel="noopener">Facebook: Sadia Anwar</a><br>আপডেট: ২৭ নভেম্বর ২০২৬</footer>
+
+<script>
+const WA_NUMBER = "8801783999949";
+const PRODUCTS = [{"name": "খিরসা পাটিসাপটা", "price": 40, "unit": "pc", "unitBn": "পিস", "note": "", "id": 1, "cat": "pitha", "catName": "পিঠা ও মিষ্টান্ন"}, {"name": "খিরসা পাটিসাপটা স্পেশাল", "price": 50, "unit": "pc", "unitBn": "পিস", "note": "", "id": 2, "cat": "pitha", "catName": "পিঠা ও মিষ্টান্ন"}, {"name": "মালাই পাটিসাপটা", "price": 70, "unit": "pc", "unitBn": "পিস", "note": "", "id": 3, "cat": "pitha", "catName": "পিঠা ও মিষ্টান্ন"}, {"name": "বাদাম পাটিসাপটা", "price": 60, "unit": "pc", "unitBn": "পিস", "note": "", "id": 4, "cat": "pitha", "catName": "পিঠা ও মিষ্টান্ন"}, {"name": "নারিকেল পাটিসাপটা", "price": 80, "unit": "pc", "unitBn": "পিস", "note": "", "id": 5, "cat": "pitha", "catName": "পিঠা ও মিষ্টান্ন"}, {"name": "বিফ পাটিসাপটা", "price": 80, "unit": "pc", "unitBn": "পিস", "note": "", "id": 6, "cat": "pitha", "catName": "পিঠা ও মিষ্টান্ন"}, {"name": "তালের পাটিসাপটা", "price": 60, "unit": "pc", "unitBn": "পিস", "note": "", "id": 7, "cat": "pitha", "catName": "পিঠা ও মিষ্টান্ন"}, {"name": "গাজর পাটিসাপটা", "price": 50, "unit": "pc", "unitBn": "পিস", "note": "", "id": 8, "cat": "pitha", "catName": "পিঠা ও মিষ্টান্ন"}, {"name": "চিকেন পাটিসাপটা", "price": 60, "unit": "pc", "unitBn": "পিস", "note": "", "id": 9, "cat": "pitha", "catName": "পিঠা ও মিষ্টান্ন"}, {"name": "স্পেশাল পাটিসাপটা", "price": 100, "unit": "pc", "unitBn": "পিস", "note": "", "id": 10, "cat": "pitha", "catName": "পিঠা ও মিষ্টান্ন"}, {"name": "হাতে কাটা সেমাই", "price": 660, "unit": "kg", "unitBn": "কেজি", "note": "", "id": 11, "cat": "pitha", "catName": "পিঠা ও মিষ্টান্ন"}, {"name": "দুধ চিতই", "price": 400, "unit": "box", "unitBn": "বক্স", "note": "৫ পিস", "id": 12, "cat": "pitha", "catName": "পিঠা ও মিষ্টান্ন"}, {"name": "দুধ পুলি", "price": 700, "unit": "kg", "unitBn": "কেজি", "note": "", "id": 13, "cat": "pitha", "catName": "পিঠা ও মিষ্টান্ন"}, {"name": "নারিকেল পুলি", "price": 35, "unit": "pc", "unitBn": "পিস", "note": "", "id": 14, "cat": "pitha", "catName": "পিঠা ও মিষ্টান্ন"}, {"name": "চিকেন পুলি", "price": 35, "unit": "pc", "unitBn": "পিস", "note": "", "id": 15, "cat": "pitha", "catName": "পিঠা ও মিষ্টান্ন"}, {"name": "বিফ পুলি", "price": 60, "unit": "pc", "unitBn": "পিস", "note": "", "id": 16, "cat": "pitha", "catName": "পিঠা ও মিষ্টান্ন"}, {"name": "মুগ পাকন", "price": 700, "unit": "kg", "unitBn": "কেজি", "note": "", "id": 17, "cat": "pitha", "catName": "পিঠা ও মিষ্টান্ন"}, {"name": "রসবড়া", "price": 600, "unit": "kg", "unitBn": "কেজি", "note": "", "id": 18, "cat": "pitha", "catName": "পিঠা ও মিষ্টান্ন"}, {"name": "হৃদয়হরণ পিঠা", "price": 60, "unit": "pc", "unitBn": "পিস", "note": "", "id": 19, "cat": "pitha", "catName": "পিঠা ও মিষ্টান্ন"}, {"name": "বিস্কিট পিঠা", "price": 700, "unit": "kg", "unitBn": "কেজি", "note": "", "id": 20, "cat": "pitha", "catName": "পিঠা ও মিষ্টান্ন"}, {"name": "বিবিখানা পিঠা", "price": 800, "unit": "kg", "unitBn": "কেজি", "note": "", "id": 21, "cat": "pitha", "catName": "পিঠা ও মিষ্টান্ন"}, {"name": "পাতারসা পিঠা", "price": 700, "unit": "kg", "unitBn": "কেজি", "note": "", "id": 22, "cat": "pitha", "catName": "পিঠা ও মিষ্টান্ন"}, {"name": "দুধ গোকুল", "price": 800, "unit": "kg", "unitBn": "কেজি", "note": "", "id": 23, "cat": "pitha", "catName": "পিঠা ও মিষ্টান্ন"}, {"name": "রসভরি", "price": 600, "unit": "kg", "unitBn": "কেজি", "note": "", "id": 24, "cat": "pitha", "catName": "পিঠা ও মিষ্টান্ন"}, {"name": "তেলের পিঠা", "price": 30, "unit": "pc", "unitBn": "পিস", "note": "", "id": 25, "cat": "pitha", "catName": "পিঠা ও মিষ্টান্ন"}, {"name": "ভাপা পিঠা", "price": 30, "unit": "pc", "unitBn": "পিস", "note": "", "id": 26, "cat": "pitha", "catName": "পিঠা ও মিষ্টান্ন"}, {"name": "মালাই পুলি", "price": 1000, "unit": "kg", "unitBn": "কেজি", "note": "", "id": 27, "cat": "pitha", "catName": "পিঠা ও মিষ্টান্ন"}, {"name": "দুধে ভেজানো তেলের পিঠা", "price": 600, "unit": "kg", "unitBn": "কেজি", "note": "", "id": 28, "cat": "pitha", "catName": "পিঠা ও মিষ্টান্ন"}, {"name": "মুগ পুলি", "price": 40, "unit": "pc", "unitBn": "পিস", "note": "", "id": 29, "cat": "pitha", "catName": "পিঠা ও মিষ্টান্ন"}, {"name": "দুধে ভেজানো মুগ পুলি", "price": 800, "unit": "kg", "unitBn": "কেজি", "note": "", "id": 30, "cat": "pitha", "catName": "পিঠা ও মিষ্টান্ন"}, {"name": "তালের তেলের পিঠা", "price": 30, "unit": "pc", "unitBn": "পিস", "note": "", "id": 31, "cat": "pitha", "catName": "পিঠা ও মিষ্টান্ন"}, {"name": "তালের খীর", "price": 760, "unit": "kg", "unitBn": "কেজি", "note": "", "id": 32, "cat": "pitha", "catName": "পিঠা ও মিষ্টান্ন"}, {"name": "মালাই", "price": 1000, "unit": "kg", "unitBn": "কেজি", "note": "", "id": 33, "cat": "pitha", "catName": "পিঠা ও মিষ্টান্ন"}, {"name": "মালাই জর্দা", "price": 650, "unit": "kg", "unitBn": "কেজি", "note": "", "id": 34, "cat": "pitha", "catName": "পিঠা ও মিষ্টান্ন"}, {"name": "জর্দা", "price": 560, "unit": "kg", "unitBn": "কেজি", "note": "", "id": 35, "cat": "pitha", "catName": "পিঠা ও মিষ্টান্ন"}, {"name": "নারিকেলের পায়েস", "price": 800, "unit": "kg", "unitBn": "কেজি", "note": "", "id": 36, "cat": "pitha", "catName": "পিঠা ও মিষ্টান্ন"}, {"name": "বাদামের পায়েস", "price": 600, "unit": "kg", "unitBn": "কেজি", "note": "", "id": 37, "cat": "pitha", "catName": "পিঠা ও মিষ্টান্ন"}, {"name": "গাজরের হালুয়া", "price": 750, "unit": "kg", "unitBn": "কেজি", "note": "", "id": 38, "cat": "pitha", "catName": "পিঠা ও মিষ্টান্ন"}, {"name": "গাজরের পায়েস", "price": 600, "unit": "kg", "unitBn": "কেজি", "note": "", "id": 39, "cat": "pitha", "catName": "পিঠা ও মিষ্টান্ন"}, {"name": "গাজরের লাড্ডু / বরফি", "price": 760, "unit": "kg", "unitBn": "কেজি", "note": "", "id": 40, "cat": "pitha", "catName": "পিঠা ও মিষ্টান্ন"}, {"name": "মালপোয়া", "price": 40, "unit": "pc", "unitBn": "পিস", "note": "", "id": 41, "cat": "pitha", "catName": "পিঠা ও মিষ্টান্ন"}, {"name": "বালুসাই মিষ্টি", "price": 560, "unit": "kg", "unitBn": "কেজি", "note": "", "id": 42, "cat": "pitha", "catName": "পিঠা ও মিষ্টান্ন"}, {"name": "খিরসা", "price": 65, "unit": "cup", "unitBn": "কাপ", "note": "", "id": 43, "cat": "pitha", "catName": "পিঠা ও মিষ্টান্ন"}, {"name": "নকশি পিঠা", "price": 850, "unit": "kg", "unitBn": "কেজি", "note": "", "id": 44, "cat": "pitha", "catName": "পিঠা ও মিষ্টান্ন"}, {"name": "ঝিনুক পিঠা", "price": 800, "unit": "kg", "unitBn": "কেজি", "note": "", "id": 45, "cat": "pitha", "catName": "পিঠা ও মিষ্টান্ন"}, {"name": "মিনি নকশি পিঠা", "price": 850, "unit": "kg", "unitBn": "কেজি", "note": "", "id": 46, "cat": "pitha", "catName": "পিঠা ও মিষ্টান্ন"}, {"name": "সিরিঞ্জ পিঠা", "price": 600, "unit": "box", "unitBn": "বক্স", "note": "", "id": 47, "cat": "pitha", "catName": "পিঠা ও মিষ্টান্ন"}, {"name": "পায়েস", "price": 600, "unit": "kg", "unitBn": "কেজি", "note": "", "id": 48, "cat": "pitha", "catName": "পিঠা ও মিষ্টান্ন"}, {"name": "ফিরনি", "price": 600, "unit": "kg", "unitBn": "কেজি", "note": "", "id": 49, "cat": "pitha", "catName": "পিঠা ও মিষ্টান্ন"}, {"name": "খিরসা", "price": 900, "unit": "kg", "unitBn": "কেজি", "note": "", "id": 50, "cat": "pitha", "catName": "পিঠা ও মিষ্টান্ন"}, {"name": "ছানার পায়েস", "price": 850, "unit": "kg", "unitBn": "কেজি", "note": "", "id": 51, "cat": "pitha", "catName": "পিঠা ও মিষ্টান্ন"}, {"name": "মালাই কেক", "price": 850, "unit": "unit", "unitBn": "", "note": "", "id": 52, "cat": "pitha", "catName": "পিঠা ও মিষ্টান্ন"}, {"name": "পুডিং", "price": 550, "unit": "unit", "unitBn": "", "note": "", "id": 53, "cat": "pitha", "catName": "পিঠা ও মিষ্টান্ন"}, {"name": "পুডিং কেক", "price": 800, "unit": "unit", "unitBn": "", "note": "১.৫ পাউন্ড +", "id": 54, "cat": "pitha", "catName": "পিঠা ও মিষ্টান্ন"}, {"name": "মিক্সড নাট নাড়ু", "price": 1000, "unit": "kg", "unitBn": "কেজি", "note": "", "id": 55, "cat": "pitha", "catName": "পিঠা ও মিষ্টান্ন"}, {"name": "নারিকেল নাড়ু", "price": 1500, "unit": "kg", "unitBn": "কেজি", "note": "", "id": 56, "cat": "pitha", "catName": "পিঠা ও মিষ্টান্ন"}, {"name": "নারিকেল বরফি", "price": 1500, "unit": "kg", "unitBn": "কেজি", "note": "", "id": 57, "cat": "pitha", "catName": "পিঠা ও মিষ্টান্ন"}, {"name": "গুলগুলি", "price": 400, "unit": "kg", "unitBn": "কেজি", "note": "", "id": 58, "cat": "pitha", "catName": "পিঠা ও মিষ্টান্ন"}, {"name": "ডোনাট", "price": 70, "unit": "pc", "unitBn": "পিস", "note": "", "id": 59, "cat": "pitha", "catName": "পিঠা ও মিষ্টান্ন"}, {"name": "বুটের ডালের বরফি", "price": 650, "unit": "kg", "unitBn": "কেজি", "note": "", "id": 60, "cat": "pitha", "catName": "পিঠা ও মিষ্টান্ন"}, {"name": "লাচ্চা সেমাই", "price": 350, "unit": "box", "unitBn": "বক্স", "note": "", "id": 61, "cat": "pitha", "catName": "পিঠা ও মিষ্টান্ন"}, {"name": "লাচ্চা জর্দা সেমাই", "price": 220, "unit": "box", "unitBn": "বক্স", "note": "", "id": 62, "cat": "pitha", "catName": "পিঠা ও মিষ্টান্ন"}, {"name": "নবাবী সেমাই", "price": 500, "unit": "box", "unitBn": "বক্স", "note": "", "id": 63, "cat": "pitha", "catName": "পিঠা ও মিষ্টান্ন"}, {"name": "খেজুর সুন্দরী", "price": 1200, "unit": "kg", "unitBn": "কেজি", "note": "", "id": 64, "cat": "pitha", "catName": "পিঠা ও মিষ্টান্ন"}, {"name": "বাহারি সুজি", "price": 600, "unit": "kg", "unitBn": "কেজি", "note": "", "id": 65, "cat": "pitha", "catName": "পিঠা ও মিষ্টান্ন"}, {"name": "বুন্দিয়া", "price": 500, "unit": "kg", "unitBn": "কেজি", "note": "", "id": 66, "cat": "pitha", "catName": "পিঠা ও মিষ্টান্ন"}, {"name": "বুন্দিয়ার লাড্ডু", "price": 700, "unit": "kg", "unitBn": "কেজি", "note": "", "id": 67, "cat": "pitha", "catName": "পিঠা ও মিষ্টান্ন"}, {"name": "মদন কটকটি বা গাট্টা", "price": 600, "unit": "kg", "unitBn": "কেজি", "note": "", "id": 68, "cat": "pitha", "catName": "পিঠা ও মিষ্টান্ন"}, {"name": "মিষ্টি সরের দই", "price": 450, "unit": "unit", "unitBn": "", "note": "", "id": 69, "cat": "pitha", "catName": "পিঠা ও মিষ্টান্ন"}, {"name": "ফালুদা", "price": 700, "unit": "box", "unitBn": "বক্স", "note": "", "id": 70, "cat": "pitha", "catName": "পিঠা ও মিষ্টান্ন"}, {"name": "কাস্টার্ড", "price": 700, "unit": "box", "unitBn": "বক্স", "note": "", "id": 71, "cat": "pitha", "catName": "পিঠা ও মিষ্টান্ন"}, {"name": "ঝাল মাংসের পিঠা", "price": 500, "unit": "unit", "unitBn": "", "note": "", "id": 72, "cat": "pitha", "catName": "পিঠা ও মিষ্টান্ন"}, {"name": "ঝাল মুঠা পিঠা", "price": 25, "unit": "pc", "unitBn": "পিস", "note": "", "id": 73, "cat": "pitha", "catName": "পিঠা ও মিষ্টান্ন"}, {"name": "সাদা মুঠা পিঠা", "price": 20, "unit": "pc", "unitBn": "পিস", "note": "", "id": 74, "cat": "pitha", "catName": "পিঠা ও মিষ্টান্ন"}, {"name": "তিল + নারিকেল মিক্সিং পুলি", "price": 40, "unit": "pc", "unitBn": "পিস", "note": "", "id": 75, "cat": "pitha", "catName": "পিঠা ও মিষ্টান্ন"}, {"name": "শাহী টুকরা", "price": 850, "unit": "box", "unitBn": "বক্স", "note": "১০ পিস", "id": 76, "cat": "pitha", "catName": "পিঠা ও মিষ্টান্ন"}, {"name": "সন্দেশ", "price": 1100, "unit": "kg", "unitBn": "কেজি", "note": "", "id": 77, "cat": "pitha", "catName": "পিঠা ও মিষ্টান্ন"}, {"name": "কাস্টার্ড পুডিং", "price": 700, "unit": "unit", "unitBn": "", "note": "", "id": 78, "cat": "pitha", "catName": "পিঠা ও মিষ্টান্ন"}, {"name": "ফ্রুট জেলো পুডিং", "price": 1000, "unit": "unit", "unitBn": "", "note": "", "id": 79, "cat": "pitha", "catName": "পিঠা ও মিষ্টান্ন"}, {"name": "জেলো", "price": 650, "unit": "unit", "unitBn": "", "note": "", "id": 80, "cat": "pitha", "catName": "পিঠা ও মিষ্টান্ন"}, {"name": "তালের বড়া", "price": 600, "unit": "kg", "unitBn": "কেজি", "note": "", "id": 81, "cat": "pitha", "catName": "পিঠা ও মিষ্টান্ন"}, {"name": "তালের কোণপিঠা", "price": 800, "unit": "kg", "unitBn": "কেজি", "note": "", "id": 82, "cat": "pitha", "catName": "পিঠা ও মিষ্টান্ন"}, {"name": "তালের পায়েস", "price": 650, "unit": "kg", "unitBn": "কেজি", "note": "", "id": 83, "cat": "pitha", "catName": "পিঠা ও মিষ্টান্ন"}, {"name": "তালের ক্ষীর", "price": 800, "unit": "kg", "unitBn": "কেজি", "note": "", "id": 84, "cat": "pitha", "catName": "পিঠা ও মিষ্টান্ন"}, {"name": "তালপুলি", "price": 40, "unit": "pc", "unitBn": "পিস", "note": "", "id": 85, "cat": "pitha", "catName": "পিঠা ও মিষ্টান্ন"}, {"name": "তালের দুধপুলি", "price": 750, "unit": "kg", "unitBn": "কেজি", "note": "", "id": 86, "cat": "pitha", "catName": "পিঠা ও মিষ্টান্ন"}, {"name": "তালের হাতে কাটা সেমাই", "price": 750, "unit": "kg", "unitBn": "কেজি", "note": "", "id": 87, "cat": "pitha", "catName": "পিঠা ও মিষ্টান্ন"}, {"name": "তালের মিষ্টি মুঠা পিঠা", "price": 35, "unit": "pc", "unitBn": "পিস", "note": "", "id": 88, "cat": "pitha", "catName": "পিঠা ও মিষ্টান্ন"}, {"name": "চিকেন বিরিয়ানি (দেশি)", "price": 290, "unit": "unit", "unitBn": "", "note": "", "id": 89, "cat": "main", "catName": "প্রধান খাবার"}, {"name": "চিকেন বিরিয়ানি (সোনালী)", "price": 250, "unit": "unit", "unitBn": "", "note": "", "id": 90, "cat": "main", "catName": "প্রধান খাবার"}, {"name": "বিফ বিরিয়ানি", "price": 280, "unit": "box", "unitBn": "বক্স", "note": "", "id": 91, "cat": "main", "catName": "প্রধান খাবার"}, {"name": "গরুর মাংস দিয়ে চাল বিরান", "price": 280, "unit": "box", "unitBn": "বক্স", "note": "৪/৫ পিস মাংস + ডিম", "id": 92, "cat": "main", "catName": "প্রধান খাবার"}, {"name": "বিফ কাচ্চি", "price": 370, "unit": "box", "unitBn": "বক্স", "note": "৪/৫ পিস মাংস + ডিম", "id": 93, "cat": "main", "catName": "প্রধান খাবার"}, {"name": "তেহারি", "price": 260, "unit": "unit", "unitBn": "", "note": "", "id": 94, "cat": "main", "catName": "প্রধান খাবার"}, {"name": "মাটন কাচ্চি", "price": 390, "unit": "box", "unitBn": "বক্স", "note": "৪/৫ পিস মাংস + ডিম", "id": 95, "cat": "main", "catName": "প্রধান খাবার"}, {"name": "হাঁসের মাংস ভুনা", "price": 1200, "unit": "unit", "unitBn": "", "note": "", "id": 96, "cat": "main", "catName": "প্রধান খাবার"}, {"name": "সাদা ভাত", "price": 40, "unit": "box", "unitBn": "বক্স", "note": "", "id": 97, "cat": "main", "catName": "প্রধান খাবার"}, {"name": "রুই মাছ ভুনা", "price": 150, "unit": "pc", "unitBn": "পিস", "note": "", "id": 98, "cat": "main", "catName": "প্রধান খাবার"}, {"name": "রুই মাছ ভাজি", "price": 130, "unit": "pc", "unitBn": "পিস", "note": "", "id": 99, "cat": "main", "catName": "প্রধান খাবার"}, {"name": "ইলিশ মাছ", "price": 350, "unit": "pc", "unitBn": "পিস", "note": "", "id": 100, "cat": "main", "catName": "প্রধান খাবার"}, {"name": "ছোট মাছ", "price": 150, "unit": "unit", "unitBn": "", "note": "", "id": 101, "cat": "main", "catName": "প্রধান খাবার"}, {"name": "গুঁড়া চিংড়ি দিয়ে আলুভাজি", "price": 350, "unit": "box", "unitBn": "বক্স", "note": "", "id": 102, "cat": "main", "catName": "প্রধান খাবার"}, {"name": "গরুর মাংস ভুনা", "price": 1300, "unit": "kg", "unitBn": "কেজি", "note": "", "id": 103, "cat": "main", "catName": "প্রধান খাবার"}, {"name": "দেশি মুরগী ভুনা", "price": 900, "unit": "unit", "unitBn": "", "note": "", "id": 104, "cat": "main", "catName": "প্রধান খাবার"}, {"name": "সিদ্ধ রুটি", "price": 10, "unit": "pc", "unitBn": "পিস", "note": "", "id": 105, "cat": "main", "catName": "প্রধান খাবার"}, {"name": "সবজি", "price": 50, "unit": "unit", "unitBn": "", "note": "", "id": 106, "cat": "main", "catName": "প্রধান খাবার"}, {"name": "আলু ভাজি", "price": 60, "unit": "box", "unitBn": "বক্স", "note": "", "id": 107, "cat": "main", "catName": "প্রধান খাবার"}, {"name": "ডিম ভুনা", "price": 50, "unit": "pc", "unitBn": "পিস", "note": "", "id": 108, "cat": "main", "catName": "প্রধান খাবার"}, {"name": "ডিম ভর্তা", "price": 60, "unit": "unit", "unitBn": "", "note": "", "id": 109, "cat": "main", "catName": "প্রধান খাবার"}, {"name": "তিল ভর্তা", "price": 60, "unit": "unit", "unitBn": "", "note": "", "id": 110, "cat": "main", "catName": "প্রধান খাবার"}, {"name": "তিসি ভর্তা", "price": 60, "unit": "unit", "unitBn": "", "note": "", "id": 111, "cat": "main", "catName": "প্রধান খাবার"}, {"name": "গরুর মাংস ভর্তা", "price": 400, "unit": "unit", "unitBn": "", "note": "", "id": 112, "cat": "main", "catName": "প্রধান খাবার"}, {"name": "আলু ভর্তা", "price": 30, "unit": "unit", "unitBn": "", "note": "", "id": 113, "cat": "main", "catName": "প্রধান খাবার"}, {"name": "নোনা ইলিশ ভর্তা", "price": 400, "unit": "unit", "unitBn": "", "note": "", "id": 114, "cat": "main", "catName": "প্রধান খাবার"}, {"name": "গুঁড়া চিংড়ি ভর্তা", "price": 350, "unit": "unit", "unitBn": "", "note": "", "id": 115, "cat": "main", "catName": "প্রধান খাবার"}, {"name": "ডাল ভর্তা", "price": 50, "unit": "unit", "unitBn": "", "note": "", "id": 116, "cat": "main", "catName": "প্রধান খাবার"}, {"name": "ধনিয়াপাতা ভর্তা", "price": 60, "unit": "unit", "unitBn": "", "note": "", "id": 117, "cat": "main", "catName": "প্রধান খাবার"}, {"name": "বেগুন ভর্তা", "price": 60, "unit": "unit", "unitBn": "", "note": "", "id": 118, "cat": "main", "catName": "প্রধান খাবার"}, {"name": "গরুর কালাভুনা", "price": 1500, "unit": "kg", "unitBn": "কেজি", "note": "", "id": 119, "cat": "main", "catName": "প্রধান খাবার"}, {"name": "গরুর মাংস রেজালা", "price": 1500, "unit": "kg", "unitBn": "কেজি", "note": "", "id": 120, "cat": "main", "catName": "প্রধান খাবার"}, {"name": "খাসির মাংস ভুনা", "price": 1600, "unit": "kg", "unitBn": "কেজি", "note": "", "id": 121, "cat": "main", "catName": "প্রধান খাবার"}, {"name": "গরুর পায়া", "price": 800, "unit": "box", "unitBn": "বক্স", "note": "", "id": 122, "cat": "main", "catName": "প্রধান খাবার"}, {"name": "কবুতরের মাংস ভুনা", "price": 350, "unit": "unit", "unitBn": "", "note": "", "id": 123, "cat": "main", "catName": "প্রধান খাবার"}, {"name": "রোস্ট (সোনালী মুরগী)", "price": 160, "unit": "pc", "unitBn": "পিস", "note": "", "id": 124, "cat": "main", "catName": "প্রধান খাবার"}, {"name": "রোস্ট (দেশী মুরগী)", "price": 250, "unit": "pc", "unitBn": "পিস", "note": "", "id": 125, "cat": "main", "catName": "প্রধান খাবার"}, {"name": "সাদা পোলাও", "price": 80, "unit": "box", "unitBn": "বক্স", "note": "", "id": 126, "cat": "main", "catName": "প্রধান খাবার"}, {"name": "সবজি খিচুড়ী", "price": 130, "unit": "box", "unitBn": "বক্স", "note": "", "id": 127, "cat": "main", "catName": "প্রধান খাবার"}, {"name": "ঝাল চাপটি", "price": 15, "unit": "pc", "unitBn": "পিস", "note": "", "id": 128, "cat": "main", "catName": "প্রধান খাবার"}, {"name": "ব্রয়লার মুরগী ভুনা", "price": 600, "unit": "kg", "unitBn": "কেজি", "note": "", "id": 129, "cat": "main", "catName": "প্রধান খাবার"}, {"name": "মিল্লি", "price": 800, "unit": "box", "unitBn": "বক্স", "note": "", "id": 130, "cat": "main", "catName": "প্রধান খাবার"}, {"name": "পরোটা", "price": 20, "unit": "pc", "unitBn": "পিস", "note": "", "id": 131, "cat": "main", "catName": "প্রধান খাবার"}, {"name": "চালের রুটি", "price": 15, "unit": "pc", "unitBn": "পিস", "note": "", "id": 132, "cat": "main", "catName": "প্রধান খাবার"}, {"name": "লুচি", "price": 15, "unit": "pc", "unitBn": "পিস", "note": "", "id": 133, "cat": "main", "catName": "প্রধান খাবার"}, {"name": "গরুর মগজ ভুনা", "price": 600, "unit": "unit", "unitBn": "", "note": "", "id": 134, "cat": "main", "catName": "প্রধান খাবার"}, {"name": "গরুর জিহবা ভুনা", "price": 1300, "unit": "kg", "unitBn": "কেজি", "note": "", "id": 135, "cat": "main", "catName": "প্রধান খাবার"}, {"name": "গরুর ভুঁড়ি ভুনা", "price": 180, "unit": "100g", "unitBn": "১০০ গ্রাম", "note": "", "id": 136, "cat": "main", "catName": "প্রধান খাবার"}, {"name": "হালিম", "price": 500, "unit": "box", "unitBn": "বক্স", "note": "", "id": 137, "cat": "main", "catName": "প্রধান খাবার"}, {"name": "বোরহানি", "price": 300, "unit": "litre", "unitBn": "লিটার", "note": "", "id": 138, "cat": "main", "catName": "প্রধান খাবার"}, {"name": "আলুর দম", "price": 250, "unit": "box", "unitBn": "বক্স", "note": "", "id": 139, "cat": "main", "catName": "প্রধান খাবার"}, {"name": "গলদা চিংড়ি ভুনা", "price": 250, "unit": "unit", "unitBn": "", "note": "", "id": 140, "cat": "main", "catName": "প্রধান খাবার"}, {"name": "গলদা চিংড়ি ভুনা", "price": 1300, "unit": "kg", "unitBn": "কেজি", "note": "", "id": 141, "cat": "main", "catName": "প্রধান খাবার"}, {"name": "গুঁড়া চিংড়ি বাটা ভর্তা", "price": 250, "unit": "unit", "unitBn": "", "note": "", "id": 142, "cat": "main", "catName": "প্রধান খাবার"}, {"name": "গুঁড়া চিংড়ি ভুনা", "price": 250, "unit": "unit", "unitBn": "", "note": "", "id": 143, "cat": "main", "catName": "প্রধান খাবার"}, {"name": "মুগ ডালের খিচুড়ি", "price": 110, "unit": "box", "unitBn": "বক্স", "note": "", "id": 144, "cat": "main", "catName": "প্রধান খাবার"}, {"name": "মোগলাই পরোটা", "price": 150, "unit": "unit", "unitBn": "", "note": "", "id": 145, "cat": "main", "catName": "প্রধান খাবার"}, {"name": "কোয়েল পাখির ডিম ভুনা", "price": 250, "unit": "box", "unitBn": "বক্স", "note": "", "id": 146, "cat": "main", "catName": "প্রধান খাবার"}, {"name": "চিকেন চাপ", "price": 500, "unit": "box", "unitBn": "বক্স", "note": "", "id": 147, "cat": "main", "catName": "প্রধান খাবার"}, {"name": "মাছের টিকিয়া", "price": 35, "unit": "pc", "unitBn": "পিস", "note": "", "id": 148, "cat": "main", "catName": "প্রধান খাবার"}, {"name": "বিফ রোল", "price": 100, "unit": "pc", "unitBn": "পিস", "note": "", "id": 149, "cat": "snack", "catName": "স্ন্যাকস, ফ্রোজেন ও অন্যান্য"}, {"name": "চিকেন রোল", "price": 70, "unit": "pc", "unitBn": "পিস", "note": "", "id": 150, "cat": "snack", "catName": "স্ন্যাকস, ফ্রোজেন ও অন্যান্য"}, {"name": "চিকেন মোমো", "price": 250, "unit": "box", "unitBn": "বক্স", "note": "১২ পিস", "id": 151, "cat": "snack", "catName": "স্ন্যাকস, ফ্রোজেন ও অন্যান্য"}, {"name": "চিকেন কাবাব", "price": 50, "unit": "pc", "unitBn": "পিস", "note": "", "id": 152, "cat": "snack", "catName": "স্ন্যাকস, ফ্রোজেন ও অন্যান্য"}, {"name": "চিকেন টিকিয়া", "price": 50, "unit": "pc", "unitBn": "পিস", "note": "", "id": 153, "cat": "snack", "catName": "স্ন্যাকস, ফ্রোজেন ও অন্যান্য"}, {"name": "বিফ টিকিয়া", "price": 60, "unit": "pc", "unitBn": "পিস", "note": "", "id": 154, "cat": "snack", "catName": "স্ন্যাকস, ফ্রোজেন ও অন্যান্য"}, {"name": "চিকেন নুডলস", "price": 350, "unit": "box", "unitBn": "বক্স", "note": "", "id": 155, "cat": "snack", "catName": "স্ন্যাকস, ফ্রোজেন ও অন্যান্য"}, {"name": "চিকেন ফ্রাই", "price": 110, "unit": "pc", "unitBn": "পিস", "note": "", "id": 156, "cat": "snack", "catName": "স্ন্যাকস, ফ্রোজেন ও অন্যান্য"}, {"name": "মিনি নিমকি", "price": 550, "unit": "kg", "unitBn": "কেজি", "note": "", "id": 157, "cat": "snack", "catName": "স্ন্যাকস, ফ্রোজেন ও অন্যান্য"}, {"name": "চিকেন পাস্তা", "price": 350, "unit": "box", "unitBn": "বক্স", "note": "", "id": 158, "cat": "snack", "catName": "স্ন্যাকস, ফ্রোজেন ও অন্যান্য"}, {"name": "ক্রিমি পাস্তা", "price": 350, "unit": "box", "unitBn": "বক্স", "note": "", "id": 159, "cat": "snack", "catName": "স্ন্যাকস, ফ্রোজেন ও অন্যান্য"}, {"name": "সসেজ পাস্তা", "price": 350, "unit": "box", "unitBn": "বক্স", "note": "", "id": 160, "cat": "snack", "catName": "স্ন্যাকস, ফ্রোজেন ও অন্যান্য"}, {"name": "ফ্রোজেন রুটি", "price": 8, "unit": "pc", "unitBn": "পিস", "note": "", "id": 161, "cat": "snack", "catName": "স্ন্যাকস, ফ্রোজেন ও অন্যান্য"}, {"name": "ফ্রোজেন লাল আটার রুটি", "price": 12, "unit": "pc", "unitBn": "পিস", "note": "", "id": 162, "cat": "snack", "catName": "স্ন্যাকস, ফ্রোজেন ও অন্যান্য"}, {"name": "আলুর চপ", "price": 25, "unit": "unit", "unitBn": "", "note": "", "id": 163, "cat": "snack", "catName": "স্ন্যাকস, ফ্রোজেন ও অন্যান্য"}, {"name": "চিকেন শর্মা", "price": 180, "unit": "unit", "unitBn": "", "note": "", "id": 164, "cat": "snack", "catName": "স্ন্যাকস, ফ্রোজেন ও অন্যান্য"}, {"name": "বিফ মোমো", "price": 350, "unit": "box", "unitBn": "বক্স", "note": "", "id": 165, "cat": "snack", "catName": "স্ন্যাকস, ফ্রোজেন ও অন্যান্য"}, {"name": "গরুর মাংস আচার", "price": 1600, "unit": "kg", "unitBn": "কেজি", "note": "", "id": 166, "cat": "snack", "catName": "স্ন্যাকস, ফ্রোজেন ও অন্যান্য"}, {"name": "আমের ম্যাশ টক ঝাল মিষ্টি আচার", "price": 800, "unit": "kg", "unitBn": "কেজি", "note": "", "id": 167, "cat": "snack", "catName": "স্ন্যাকস, ফ্রোজেন ও অন্যান্য"}, {"name": "জলপাই আচার", "price": 800, "unit": "kg", "unitBn": "কেজি", "note": "", "id": 168, "cat": "snack", "catName": "স্ন্যাকস, ফ্রোজেন ও অন্যান্য"}, {"name": "চালতার আচার", "price": 1000, "unit": "kg", "unitBn": "কেজি", "note": "", "id": 169, "cat": "snack", "catName": "স্ন্যাকস, ফ্রোজেন ও অন্যান্য"}, {"name": "আলু বোখরা আচার", "price": 1500, "unit": "kg", "unitBn": "কেজি", "note": "", "id": 170, "cat": "snack", "catName": "স্ন্যাকস, ফ্রোজেন ও অন্যান্য"}, {"name": "চিকেন নাগেটস", "price": 120, "unit": "pc", "unitBn": "পিস", "note": "৬ পিস", "id": 171, "cat": "snack", "catName": "স্ন্যাকস, ফ্রোজেন ও অন্যান্য"}, {"name": "চিকেন ললিপপ", "price": 60, "unit": "pc", "unitBn": "পিস", "note": "", "id": 172, "cat": "snack", "catName": "স্ন্যাকস, ফ্রোজেন ও অন্যান্য"}, {"name": "চিকেন লেগ ললিপপ", "price": 90, "unit": "pc", "unitBn": "পিস", "note": "", "id": 173, "cat": "snack", "catName": "স্ন্যাকস, ফ্রোজেন ও অন্যান্য"}, {"name": "চিকেন বল", "price": 120, "unit": "pc", "unitBn": "পিস", "note": "৬ পিস", "id": 174, "cat": "snack", "catName": "স্ন্যাকস, ফ্রোজেন ও অন্যান্য"}, {"name": "চিকেন ডোনাট", "price": 70, "unit": "pc", "unitBn": "পিস", "note": "", "id": 175, "cat": "snack", "catName": "স্ন্যাকস, ফ্রোজেন ও অন্যান্য"}, {"name": "চিকেন ফিঙ্গার", "price": 200, "unit": "pc", "unitBn": "পিস", "note": "১০ পিস", "id": 176, "cat": "snack", "catName": "স্ন্যাকস, ফ্রোজেন ও অন্যান্য"}, {"name": "ঘি", "price": 1600, "unit": "kg", "unitBn": "কেজি", "note": "", "id": 177, "cat": "snack", "catName": "স্ন্যাকস, ফ্রোজেন ও অন্যান্য"}, {"name": "মুড়ির মশলা", "price": 1200, "unit": "kg", "unitBn": "কেজি", "note": "", "id": 178, "cat": "snack", "catName": "স্ন্যাকস, ফ্রোজেন ও অন্যান্য"}, {"name": "চিকেন স্যান্ডউইচ", "price": 60, "unit": "unit", "unitBn": "", "note": "", "id": 179, "cat": "snack", "catName": "স্ন্যাকস, ফ্রোজেন ও অন্যান্য"}];
+const CATS = [
+  {id:"all", name:"সবগুলো"},
+  {id:"pitha", name:"পিঠা ও মিষ্টান্ন"},
+  {id:"main", name:"প্রধান খাবার"},
+  {id:"snack", name:"স্ন্যাকস ও অন্যান্য"},
+];
+let activeCat = "all";
+let cart = {};
+try { cart = JSON.parse(localStorage.getItem("sadiaCartV1") || "{}"); } catch(e){ cart = {}; }
+
+const BN = {"0":"০","1":"১","2":"২","3":"৩","4":"৪","5":"৫","6":"৬","7":"৭","8":"৮","9":"৯"};
+function bn(n){ return String(n).replace(/[0-9]/g, d => BN[d]); }
+function bnMoney(n){
+  const parts = String(n).split(".");
+  parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+  return parts.join(".").replace(/[0-9]/g, d => BN[d]);
+}
+function stepOf(p){ return (p.unit === "kg" || p.unit === "litre") ? 0.5 : 1; }
+function qtyLabel(p, q){
+  if (p.unit === "kg") return q === 0.5 ? "half kg" : (q + " kg");
+  if (p.unit === "litre") return q === 0.5 ? "half litre" : (q + " litre");
+  if (p.unit === "100g") return (q * 100) + " গ্রাম";
+  if (p.unit === "box") return "x " + bn(q) + " বক্স";
+  if (p.unit === "cup") return "x " + bn(q) + " কাপ";
+  return "x " + bn(q);
+}
+function qtyShort(p, q){
+  if (p.unit === "kg") return q === 0.5 ? "½ কেজি" : bn(q) + " কেজি";
+  if (p.unit === "litre") return q === 0.5 ? "½ লিটার" : bn(q) + " লিটার";
+  if (p.unit === "100g") return (q * 100) + " গ্রাম";
+  return bn(q) + (p.unitBn ? " " + p.unitBn : "");
+}
+function saveCart(){ try { localStorage.setItem("sadiaCartV1", JSON.stringify(cart)); } catch(e){} }
+function cartCount(){ return Object.values(cart).reduce((a,b)=>a+b,0); }
+function cartTotal(){
+  let t = 0;
+  for (const id in cart){ const p = PRODUCTS.find(x => x.id == id); if(p) t += p.price * cart[id]; }
+  return t;
+}
+function toast(msg){
+  const t = document.getElementById("toast");
+  t.textContent = msg; t.classList.add("show");
+  setTimeout(()=>t.classList.remove("show"), 1800);
+}
+function renderTabs(){
+  const el = document.getElementById("tabs");
+  el.innerHTML = CATS.map(c => {
+    const n = c.id === "all" ? PRODUCTS.length : PRODUCTS.filter(p => p.cat === c.id).length;
+    return `<button class="tab ${activeCat===c.id?"active":""}" onclick="setCat('${c.id}')">${c.name} <span class="n">(${bn(n)})</span></button>`;
+  }).join("");
+}
+function setCat(id){ activeCat = id; renderTabs(); render(); }
+function changeQty(id, delta, silent){
+  const p = PRODUCTS.find(x => x.id === id);
+  const step = stepOf(p);
+  let q = (cart[id] || 0) + delta * step;
+  q = Math.round(q * 2) / 2;
+  if (q <= 0) delete cart[id]; else cart[id] = q;
+  saveCart(); render(); updateCart();
+  if (!silent && delta > 0) toast(p.name + " কার্টে যোগ হয়েছে");
+}
+function clearCart(){ cart = {}; saveCart(); render(); updateCart(); }
+function toggleCart(){ document.getElementById("cartPanel").classList.toggle("open"); }
+
+function cardHTML(p){
+  const q = cart[p.id] || 0;
+  const unitTxt = p.unitBn ? " / " + p.unitBn : "";
+  const note = p.note ? `<div class="note">${p.note}</div>` : "";
+  return `<div class="card ${q>0?"in-cart":""}" data-id="${p.id}">
+    <span class="badge ${p.cat}">${p.catName}</span>
+    <h3>${p.name}</h3>
+    <div class="price">৳ ${bnMoney(p.price)}<small>${unitTxt}</small></div>
+    ${note}
+    <div class="stepper">
+      <button onclick="changeQty(${p.id},-1)" ${q>0?"":"disabled"}>−</button>
+      <span class="qty">${q>0 ? qtyShort(p,q) : "০"}</span>
+      <button onclick="changeQty(${p.id},1)">+</button>
+      <button class="cart-icon-btn ${q>0?"added":""}" onclick="changeQty(${p.id},1)" title="কার্টে যোগ করুন" aria-label="কার্টে যোগ করুন">🛒</button>
+    </div>
+  </div>`;
+}
+
+function render(){
+  const q = (document.getElementById("search").value || "").trim();
+  const wrap = document.getElementById("products");
+  let html = "";
+  let shown = 0;
+  for (const c of CATS.slice(1)){
+    if (activeCat !== "all" && activeCat !== c.id) continue;
+    const list = PRODUCTS.filter(p => p.cat === c.id && (!q || p.name.includes(q)));
+    if (!list.length) continue;
+    shown += list.length;
+    html += `<div class="cat-head ${c.id}">${c.name} <span>(${bn(list.length)}টি)</span></div><div class="grid">${list.map(cardHTML).join("")}</div>`;
+  }
+  if (!shown) html = `<p style="grid-column:1/-1; text-align:center; color:#78716C; padding:30px 0;">কোনো আইটেম পাওয়া যায়নি। অন্য কিছু লিখে খুঁজুন।</p>`;
+  wrap.innerHTML = html;
+}
+
+function updateCart(){
+  const box = document.getElementById("cartItems");
+  const ids = Object.keys(cart);
+  const total = cartTotal();
+  document.getElementById("grandTotal").textContent = bnMoney(total) + " টাকা";
+  document.getElementById("fabCount").textContent = bn(cartCount());
+  document.getElementById("fabTotal").textContent = bnMoney(total) + " টাকা";
+  document.getElementById("orderBtn").disabled = ids.length === 0;
+  document.getElementById("clearBtn").style.display = ids.length ? "inline" : "none";
+  if (!ids.length){ box.innerHTML = `<div class="empty">কার্ট খালি। পছন্দের আইটেমের + বাটনে চাপ দিন।</div>`; return; }
+  box.innerHTML = ids.map(id => {
+    const p = PRODUCTS.find(x => x.id == id);
+    const q = cart[id];
+    return `<div class="cart-item">
+      <div class="nm">${p.name}<small>৳ ${bnMoney(p.price)}${p.unitBn ? " / " + p.unitBn : ""} • ${bnMoney(p.price*q)} টাকা</small></div>
+      <div class="mini-step">
+        <button onclick="changeQty(${p.id},-1,true)">−</button><b>${qtyShort(p,q)}</b><button onclick="changeQty(${p.id},1,true)">+</button>
+      </div>
+      <button class="rm" title="বাদ দিন" onclick="changeQty(${p.id},-999,true)">✕</button>
+    </div>`;
+  }).join("");
+}
+
+function buildMessage(){
+  const name = document.getElementById("fName").value.trim();
+  const addr = document.getElementById("fAddr").value.trim();
+  const phone = document.getElementById("fPhone").value.trim();
+  const note = document.getElementById("fNote").value.trim();
+  const lines = [];
+  lines.push("সাদিয়া'স ড্রিম ক্যাটারিং সার্ভিস — নতুন অর্ডার");
+  lines.push("");
+  lines.push("নাম: " + name);
+  lines.push("ডেলিভারি এড্রেস: " + addr);
+  lines.push("ফোন নাম্বার: " + phone);
+  lines.push("");
+  lines.push("আইটেমসমূহ:");
+  let i = 0;
+  for (const id in cart){
+    const p = PRODUCTS.find(x => x.id == id);
+    const q = cart[id];
+    i++;
+    lines.push(bn(i) + ". " + p.name + " " + qtyLabel(p, q) + " — " + bnMoney(p.price * q) + " টাকা");
+  }
+  lines.push("");
+  lines.push("মোট: " + bnMoney(cartTotal()) + " টাকা");
+  lines.push("");
+  lines.push("ডেলিভারি নোট: " + (note || "—"));
+  return lines.join("\n");
+}
+
+function confirmOrder(e){
+  e.preventDefault();
+  if (!Object.keys(cart).length){ toast("কার্ট খালি — আগে আইটেম যোগ করুন"); return false; }
+  const phone = document.getElementById("fPhone").value.trim();
+  const digits = phone.replace(/[^0-9]/g, "");
+  if (digits.length < 11){ toast("সঠিক ফোন নাম্বার দিন (১১ ডিজিট)"); return false; }
+  const msg = buildMessage();
+  const url = "https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(msg);
+  window.open(url, "_blank");
+  return false;
+}
+
+renderTabs();
+render();
+updateCart();
+</script>
+</body>
+</html>
