@@ -2,7 +2,7 @@
 
 বোষপাড়া, জামালপুরের ক্যাটারিং সার্ভিসের অনলাইন অর্ডার পেজ — পিঠা, মিষ্টান্ন, প্রধান খাবার আর স্ন্যাকস, সব এক জায়গায়।
 
-🌐 **লাইভ সাইট:** https://\<username\>.github.io/\<repo-name\>/
+🌐 **লাইভ সাইট:** [https://\<username\>.github.io/\<repo-name\>/](https://al-berunee.github.io/sadias-dream/)
 > উপরের লিংকে আপনার GitHub username আর repository-র নাম বসিয়ে নিন।
 
 ## ✨ যা যা আছে
