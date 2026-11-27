@@ -2,8 +2,7 @@
 
 বোষপাড়া, জামালপুরের ক্যাটারিং সার্ভিসের অনলাইন অর্ডার পেজ — পিঠা, মিষ্টান্ন, প্রধান খাবার আর স্ন্যাকস, সব এক জায়গায়।
 
-🌐 **লাইভ সাইট:** [https://\<username\>.github.io/\<repo-name\>/](https://al-berunee.github.io/sadias-dream/)
-> উপরের লিংকে আপনার GitHub username আর repository-র নাম বসিয়ে নিন।
+🌐 **লাইভ সাইট:** https://al-berunee.github.io/sadias-dream/
 
 ## ✨ যা যা আছে
 
@@ -37,27 +36,8 @@ WhatsApp মেসেজের নমুনা:
 >
 > ডেলিভারি নোট: ...
 
-## 🚀 GitHub Pages-এ পাবলিশ করবেন যেভাবে
-
-1. এই repository-টি **Public** করুন (Settings → Danger Zone → Change visibility → Make public)
-   — ফ্রি অ্যাকাউন্টে private repo-তে Pages চালু হয় না
-2. ফাইলটির নাম `index.html` রাখুন
-3. Settings → Pages → Branch: `main`, Folder: `/ (root)` → **Save**
-4. ২–৩ মিনিট পর সাইট চালু হবে: `https://<username>.github.io/<repo-name>/`
-
-## ✏️ দাম বা আইটেম বদলাতে চাইলে
-
-`index.html` ফাইলের ভেতরে প্রোডাক্টের তালিকা (PRODUCTS) থেকে নাম, দাম বা একক বদলে নিলেই হবে।
-নতুন আইটেম যোগ করা বা দাম বদলানোর দরকার হলে জানাবেন — আপডেট করে দেওয়া হবে।
-
 ## 📞 যোগাযোগ
 
 - **ঠিকানা:** বোষপাড়া, জামালপুর-২০০০
 - **মোবাইল / WhatsApp:** [+880 1783-999949](https://wa.me/8801783999949)
 - **Facebook:** [Sadia Anwar](https://www.facebook.com/sadia.anwar.1612)
-
-## 🛠️ টেকনিক্যাল তথ্য
-
-- একটাই HTML ফাইল — কোনো সার্ভার, ডাটাবেস বা বিল্ড স্টেপ লাগে না
-- শুধু HTML + CSS + JavaScript, ইন্টারনেট ছাড়াও ফাইলটি ব্রাউজারে খুলে চলে
-- অর্ডার যায় WhatsApp-এর `wa.me` লিংকের মাধ্যমে — কোনো তথ্য কোথাও সংরক্ষণ হয় না
