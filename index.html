@@ -48,6 +48,8 @@ header .contact a{color:#fff;}
 .cart::-webkit-scrollbar{width:6px;}
 .cart::-webkit-scrollbar-thumb{background:#D6CDBF; border-radius:3px;}
 .cart h2{font-size:20px; color:var(--maroon); margin-bottom:4px;}
+.cart-head{display:flex; justify-content:space-between; align-items:center;}
+.cart-close{display:none; width:34px; height:34px; border-radius:50%; border:2px solid var(--maroon); background:#fff; color:var(--maroon); font-size:16px; font-weight:800; cursor:pointer; flex:none; line-height:1;}
 .cart .empty{color:var(--muted); font-size:14px; padding:12px 0; text-align:center;}
 .cart-item{display:flex; gap:8px; align-items:center; padding:9px 0; border-bottom:1px dashed var(--line); font-size:14px;}
 .cart-item .nm{flex:1; line-height:1.35;}
@@ -67,7 +69,8 @@ form.checkout input:focus, form.checkout textarea:focus{border-color:var(--gold)
 .order-btn{background:#25D366; color:#fff; border:none; border-radius:12px; padding:14px; font-size:17px; font-weight:800; cursor:pointer; font-family:inherit; margin-top:4px;}
 .order-btn:disabled{background:#A8A29E; cursor:default;}
 .hint{font-size:12.5px; color:var(--muted); text-align:center;}
-.fab{position:fixed; right:16px; bottom:16px; z-index:30; background:var(--maroon); color:#fff; border:none; border-radius:999px; padding:14px 20px; font-size:16px; font-weight:800; cursor:pointer; box-shadow:0 4px 14px rgba(0,0,0,.3); font-family:inherit; display:none;}
+.fab{position:fixed; right:16px; bottom:16px; z-index:40; background:var(--maroon); color:#fff; border:none; border-radius:999px; padding:14px 20px; font-size:16px; font-weight:800; cursor:pointer; box-shadow:0 4px 14px rgba(0,0,0,.3); font-family:inherit; display:none;}
+.backdrop{display:none;}
 .toast{position:fixed; left:50%; bottom:24px; transform:translateX(-50%); background:#292524; color:#fff; padding:10px 18px; border-radius:999px; font-size:14px; z-index:40; opacity:0; pointer-events:none; transition:opacity .25s;}
 .toast.show{opacity:1;}
 footer{text-align:center; color:var(--muted); font-size:13px; padding:20px 14px 40px;}
@@ -75,7 +78,10 @@ footer{text-align:center; color:var(--muted); font-size:13px; padding:20px 14px 
   .layout{grid-template-columns:1fr; padding-bottom:140px;}
   .cart{position:fixed; left:0; right:0; bottom:0; top:auto; z-index:35; max-height:82vh; overflow-y:auto; border-radius:18px 18px 0 0; display:none;}
   .cart.open{display:block;}
+  .cart-close{display:block;}
   .fab{display:block;}
+  .backdrop{position:fixed; inset:0; background:rgba(0,0,0,.45); z-index:34; display:none;}
+  .backdrop.show{display:block;}
 }
 </style>
 </head>
@@ -97,7 +103,7 @@ footer{text-align:center; color:var(--muted); font-size:13px; padding:20px 14px 
   <div id="products"></div>
 
 <aside class="cart" id="cartPanel">
-  <h2>🛒 আপনার কার্ট</h2>
+  <div class="cart-head"><h2>🛒 আপনার কার্ট</h2><button class="cart-close" onclick="toggleCart()" aria-label="কার্ট বন্ধ করুন">✕</button></div>
   <div id="cartItems"></div>
   <div class="total-row"><span>মোট</span><span id="grandTotal">০ টাকা</span></div>
   <button class="clear-btn" id="clearBtn" onclick="clearCart()">কার্ট খালি করুন</button>
@@ -114,6 +120,7 @@ footer{text-align:center; color:var(--muted); font-size:13px; padding:20px 14px 
 </aside>
 </div>
 
+<div class="backdrop" id="backdrop" onclick="toggleCart()"></div>
 <button class="fab" id="fabBtn" onclick="toggleCart()">🛒 কার্ট দেখুন (<span id="fabCount">০</span>) • <span id="fabTotal">০ টাকা</span></button>
 <div class="toast" id="toast"></div>
 
@@ -184,7 +191,20 @@ function changeQty(id, delta, silent){
   if (!silent && delta > 0) toast(p.name + " কার্টে যোগ হয়েছে");
 }
 function clearCart(){ cart = {}; saveCart(); render(); updateCart(); }
-function toggleCart(){ document.getElementById("cartPanel").classList.toggle("open"); }
+function toggleCart(){
+  const panel = document.getElementById("cartPanel");
+  const isOpen = panel.classList.toggle("open");
+  const bd = document.getElementById("backdrop");
+  if (bd) bd.classList.toggle("show", isOpen);
+  document.body.style.overflow = isOpen ? "hidden" : "";
+  const fab = document.getElementById("fabBtn");
+  if (isOpen){
+    fab.textContent = "✕ বন্ধ করুন";
+  } else {
+    fab.innerHTML = '🛒 কার্ট দেখুন (<span id="fabCount">০</span>) • <span id="fabTotal">০ টাকা</span>';
+    updateCart();
+  }
+}
 
 function cardHTML(p){
   const q = cart[p.id] || 0;
@@ -225,8 +245,10 @@ function updateCart(){
   const ids = Object.keys(cart);
   const total = cartTotal();
   document.getElementById("grandTotal").textContent = bnMoney(total) + " টাকা";
-  document.getElementById("fabCount").textContent = bn(cartCount());
-  document.getElementById("fabTotal").textContent = bnMoney(total) + " টাকা";
+  const fc = document.getElementById("fabCount");
+  const ft = document.getElementById("fabTotal");
+  if (fc) fc.textContent = bn(cartCount());
+  if (ft) ft.textContent = bnMoney(total) + " টাকা";
   document.getElementById("orderBtn").disabled = ids.length === 0;
   document.getElementById("clearBtn").style.display = ids.length ? "inline" : "none";
   if (!ids.length){ box.innerHTML = `<div class="empty">কার্ট খালি। পছন্দের আইটেমের + বাটনে চাপ দিন।</div>`; return; }
