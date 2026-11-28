@@ -97,7 +97,7 @@ footer{text-align:center; color:var(--muted); font-size:13px; padding:20px 14px 
   <h1>সাদিয়া'স ড্রিম ক্যাটারিং সার্ভিস</h1>
   <div class="sub">খাবারের মূল্য তালিকা — অর্ডার করুন</div>
   <div class="contact">বোষপাড়া, জামালপুর-২০০০ &nbsp;•&nbsp; মোবাইল: <a href="tel:+8801783999949">+880 1783-999949</a></div>
-  <div class="contact">🚚 ডেলিভারি: দয়াময়ী মোড় থেকে ৪ কিলোমিটারের মধ্যে ৫০ টাকা</div>
+  <div class="contact">🚚 ডেলিভারিঃ দয়াময়ী মোড় থেকে ২ কিলোমিটারের মধ্যে ৫০ টাকা</div>
   <div><a class="fb-btn" href="https://www.facebook.com/sadia.anwar.1612" target="_blank" rel="noopener">📘 Facebook-এ মেসেজ করুন</a></div>
 </header>
 
@@ -116,8 +116,8 @@ footer{text-align:center; color:var(--muted); font-size:13px; padding:20px 14px 
   <div class="delivery">
     <label>ডেলিভারি এলাকা
       <select id="delArea" onchange="setDeliveryArea(this.value)">
-        <option value="city">দয়াময়ী মোড় থেকে ৪ কিমি-র মধ্যে — ৫০ টাকা</option>
-        <option value="far">দূরবর্তী এলাকা — কাস্টম চার্জ</option>
+        <option value="city">দয়াময়ী মোড় থেকে ২ কিমি-র মধ্যে — ৫০ টাকা</option>
+        <option value="far">দূরবর্তী এলাকা — কাস্টম চার্জ (কনফার্মেশন মেসজে জানানো হবে) </option>
       </select>
     </label>
     <div class="del-row"><span>ডেলিভারি চার্জ</span>
@@ -125,7 +125,7 @@ footer{text-align:center; color:var(--muted); font-size:13px; padding:20px 14px 
         <button id="delMinus" onclick="changeDelivery(-10)">−</button><b id="delChargeText">৫০ টাকা</b><button id="delPlus" onclick="changeDelivery(10)">+</button>
       </span>
     </div>
-    <div class="hint">দয়াময়ী মোড় থেকে ৪ কিলোমিটারের মধ্যে ৫০ টাকা। এর বাইরে গেলে দূরত্ব অনুযায়ী চার্জ বেশি হতে পারে — +/− দিয়ে ঠিক করে নিন (সর্বনিম্ন ৫০ টাকা)।</div>
+    <div class="hint">দয়াময়ী মোড় থেকে ২ কিলোমিটারের মধ্যে ৫০ টাকা। এর বাইরে গেলে দূরত্ব অনুযায়ী চার্জ বেশি হতে পারে — +/− দিয়ে ঠিক করে নিন (সর্বনিম্ন ৫০ টাকা)।</div>
   </div>
   <div class="total-row"><span>সর্বমোট</span><span id="finalTotal">০ টাকা</span></div>
   <button class="clear-btn" id="clearBtn" onclick="clearCart()">কার্ট খালি করুন</button>
@@ -353,7 +353,7 @@ function buildMessage(){
   }
   lines.push("");
   lines.push("আইটেম মোট: " + bnMoney(cartTotal()) + " টাকা");
-  lines.push("ডেলিভারি চার্জ: " + bnMoney(deliveryCharge) + " টাকা (" + (deliveryArea === "city" ? "দয়াময়ী মোড় থেকে ৪ কিমি-র মধ্যে" : "দূরবর্তী এলাকা") + ")");
+  lines.push("ডেলিভারি চার্জ: " + bnMoney(deliveryCharge) + " টাকা (" + (deliveryArea === "city" ? "দয়াময়ী মোড় থেকে ২ কিমি-র মধ্যে" : "দূরবর্তী এলাকা") + ")");
   lines.push("সর্বমোট: " + bnMoney(finalTotal()) + " টাকা");
   lines.push("");
   lines.push("ডেলিভারি নোট: " + (note || "—"));
