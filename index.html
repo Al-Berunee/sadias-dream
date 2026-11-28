@@ -78,7 +78,10 @@
 *{box-sizing:border-box; margin:0; padding:0;}
 body{font-family:"Noto Sans Bengali","SolaimanLipi","Siyam Rupali",sans-serif; background:radial-gradient(1200px 480px at 50% -8%, rgba(253,230,138,.45), transparent 60%), var(--cream); color:var(--ink);}
 header{background:linear-gradient(135deg,#5F2109 0%,var(--maroon) 45%,#9A3412 72%,#B45309 100%); color:#fff; padding:26px 16px 20px; text-align:center; position:relative; overflow:hidden;}
-header .header-content{position:relative; z-index:1;}
+header .header-content{position:relative; z-index:1; animation:fadeDown .7s ease both;}
+@keyframes fadeDown{from{opacity:0; transform:translateY(-12px);} to{opacity:1; transform:none;}}
+header::before{content:""; position:absolute; top:0; bottom:0; width:45%; background:linear-gradient(100deg,transparent,rgba(255,255,255,.10),transparent); transform:skewX(-20deg); left:-60%; animation:headershine 7s ease-in-out infinite; z-index:0; pointer-events:none;}
+@keyframes headershine{0%,55%{left:-60%;} 100%{left:130%;}}
 .header-deco{position:absolute; inset:0; pointer-events:none; z-index:0;}
 .header-deco svg{position:absolute; color:var(--gold-light);}
 @keyframes floaty{from{transform:translateY(0) rotate(-2deg);} to{transform:translateY(-10px) rotate(2deg);}}
@@ -87,7 +90,7 @@ header .header-content{position:relative; z-index:1;}
 .deco-float{animation:floaty 6s ease-in-out infinite alternate;}
 .deco-float2{animation:floaty2 7s ease-in-out infinite alternate;}
 .deco-steam{animation:steamUp 3.4s ease-in-out infinite;}
-@media (prefers-reduced-motion: reduce){ .deco-float,.deco-float2,.deco-steam,.ticker-track,.fab{animation:none;} header h1{animation:none;} .order-btn::after{animation:none;} }
+@media (prefers-reduced-motion: reduce){ .deco-float,.deco-float2,.deco-steam,.ticker-track,.fab,.header-content,.intro{animation:none;} header h1{animation:none;} .order-btn::after,header::before{animation:none;} }
 @media (max-width:600px){ .deco-hide-m{display:none;} }
 .page-deco{position:fixed; inset:0; z-index:0; pointer-events:none; overflow:hidden;}
 .page-deco svg{position:absolute;}
@@ -104,12 +107,14 @@ header .sub{color:var(--gold-light); margin-top:6px; font-size:15px; font-weight
 header .contact{margin-top:8px; font-size:14px; opacity:.95;}
 header .contact a{color:#fff;}
 .fb-btn{display:inline-block; background:#1877F2; color:#fff !important; padding:5px 14px; border-radius:999px; font-weight:700; text-decoration:none; margin-top:10px; font-size:14px; box-shadow:0 3px 10px rgba(24,119,242,.4);}
-.toolbar{position:sticky; top:0; z-index:20; background:#fff; border-bottom:2px solid var(--line); padding:10px 16px; display:flex; flex-wrap:wrap; gap:10px; align-items:center; justify-content:center; box-shadow:0 2px 12px rgba(0,0,0,.07);}
-.intro{max-width:920px; margin:20px auto 0; padding:18px 22px; text-align:center; background:#fff; border:1px solid var(--line); border-left:4px solid var(--gold); border-radius:14px; box-shadow:0 4px 16px rgba(124,45,18,.07);}
+.toolbar{position:sticky; top:0; z-index:20; background:rgba(255,255,255,.88); -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px); border-bottom:2px solid var(--line); padding:10px 16px; display:flex; flex-wrap:wrap; gap:10px; align-items:center; justify-content:center; box-shadow:0 2px 12px rgba(0,0,0,.07);}
+.intro{max-width:920px; margin:20px auto 0; padding:18px 22px; text-align:center; background:#fff; border:1px solid var(--line); border-left:4px solid var(--gold); border-radius:14px; box-shadow:0 4px 16px rgba(124,45,18,.07); animation:fadeUp .7s ease .15s both;}
+@keyframes fadeUp{from{opacity:0; transform:translateY(12px);} to{opacity:1; transform:none;}}
+.ornament{text-align:center; color:var(--gold); font-size:14px; margin-top:10px; letter-spacing:6px;}
 .intro h2{font-size:21px; color:var(--maroon); margin-bottom:6px;}
 .intro p{font-size:14.5px; color:var(--muted); line-height:1.8;}
 .toolbar input[type=search]{flex:1; min-width:200px; max-width:420px; padding:10px 14px; font-size:16px; border:2px solid var(--line); border-radius:999px; font-family:inherit; outline:none;}
-.toolbar input[type=search]:focus{border-color:var(--gold);}
+.toolbar input[type=search]:focus{border-color:var(--gold); box-shadow:0 0 0 3px rgba(217,119,6,.18);}
 .tabs{display:flex; flex-wrap:wrap; gap:8px; justify-content:center;}
 .tab{border:2px solid var(--maroon); background:#fff; color:var(--maroon); border-radius:999px; padding:8px 14px; font-size:14px; font-weight:700; cursor:pointer; font-family:inherit;}
 .tab.active{background:linear-gradient(135deg,var(--maroon),#9A3412); color:#fff; box-shadow:0 4px 12px rgba(124,45,18,.35);}
@@ -119,19 +124,19 @@ header .contact a{color:#fff;}
 .cat-head.pitha{background:var(--maroon);} .cat-head.main{background:var(--green);} .cat-head.snack{background:var(--navy);}
 .cat-head span{font-weight:400; font-size:14px; opacity:.85;}
 .grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(240px,1fr)); gap:14px; grid-column:1/-1;}
-.card{background:var(--card); border:1px solid var(--line); border-radius:16px; padding:14px; display:flex; flex-direction:column; gap:8px; box-shadow:0 1px 3px rgba(0,0,0,.06); transition:transform .25s, box-shadow .25s, border-color .25s;}
+.card{background:var(--card); border:1px solid var(--line); border-top:3px solid var(--gold-light); border-radius:16px; padding:14px; display:flex; flex-direction:column; gap:8px; box-shadow:0 1px 3px rgba(0,0,0,.06); transition:transform .25s, box-shadow .25s, border-color .25s;}
 .card:hover{transform:translateY(-4px); box-shadow:0 12px 26px rgba(124,45,18,.16); border-color:var(--gold-light);}
 .card.in-cart{border-color:var(--gold); box-shadow:0 0 0 2px var(--gold-light), 0 8px 20px rgba(217,119,6,.18);}
 .card h3{font-size:16.5px; line-height:1.4;}
 .badge{align-self:flex-start; font-size:11.5px; font-weight:700; padding:3px 9px; border-radius:999px; color:#fff;}
 .badge.pitha{background:var(--maroon);} .badge.main{background:var(--green);} .badge.snack{background:var(--navy);}
-.price{font-size:21px; font-weight:800; color:var(--maroon);}
-@supports ((-webkit-background-clip:text) or (background-clip:text)){ .price{background:linear-gradient(90deg,#7C2D12,#B45309); -webkit-background-clip:text; background-clip:text; color:transparent;} }
+.price{align-self:flex-start; font-size:21px; font-weight:800; color:var(--maroon); background:linear-gradient(90deg,#FDE68A,#FEF3C7); padding:3px 12px; border-radius:999px; border:1px solid #FCD34D;}
 .price small{font-size:13px; color:var(--muted); font-weight:400;}
 .note{font-size:12.5px; color:var(--muted);}
 .stepper{margin-top:auto; display:flex; align-items:center; gap:6px; flex-wrap:wrap;}
 .stepper button{width:38px; height:38px; border-radius:50%; border:2px solid var(--maroon); background:#fff; color:var(--maroon); font-size:20px; font-weight:800; cursor:pointer; line-height:1;}
 .stepper button:disabled{opacity:.3; cursor:default;}
+.stepper button:hover:not(:disabled){background:var(--gold-light); border-color:var(--gold);}
 .stepper .qty{min-width:92px; text-align:center; font-weight:800; font-size:14.5px;}
 .cart-icon-btn{flex:none; width:46px; height:38px; background:linear-gradient(135deg,var(--maroon),#B45309); color:#fff; border:none; border-radius:10px; font-size:19px; cursor:pointer; line-height:1; box-shadow:0 3px 8px rgba(124,45,18,.3);}
 .cart-icon-btn.added{background:linear-gradient(135deg,#14532D,#15803D);}
@@ -139,6 +144,7 @@ header .contact a{color:#fff;}
 .cart::-webkit-scrollbar{width:6px;}
 .cart::-webkit-scrollbar-thumb{background:#D6CDBF; border-radius:3px;}
 .cart h2{font-size:20px; color:var(--maroon); margin-bottom:4px;}
+@supports ((-webkit-background-clip:text) or (background-clip:text)){ .cart h2{background:linear-gradient(90deg,#7C2D12,#B45309); -webkit-background-clip:text; background-clip:text; color:transparent;} }
 .cart-head{display:flex; justify-content:space-between; align-items:center;}
 .cart-close{display:none; width:34px; height:34px; border-radius:50%; border:2px solid var(--maroon); background:#fff; color:var(--maroon); font-size:16px; font-weight:800; cursor:pointer; flex:none; line-height:1;}
 .cart .empty{color:var(--muted); font-size:14px; padding:12px 0; text-align:center;}
@@ -168,12 +174,13 @@ form.checkout input:focus, form.checkout textarea:focus{border-color:var(--gold)
 @keyframes btnshine{0%,55%{left:-60%;} 100%{left:130%;}}
 .order-btn:disabled{background:#A8A29E; cursor:default;}
 .hint{font-size:12.5px; color:var(--muted); text-align:center;}
-.fab{position:fixed; right:16px; bottom:16px; z-index:40; background:linear-gradient(135deg,var(--maroon),#B45309); color:#fff; border:none; border-radius:999px; padding:14px 20px; font-size:16px; font-weight:800; cursor:pointer; box-shadow:0 4px 14px rgba(0,0,0,.3); font-family:inherit; display:none; animation:fabpulse 2.6s ease-in-out infinite;}
+.fab{position:fixed; right:16px; bottom:16px; z-index:40; background:linear-gradient(135deg,var(--maroon),#B45309); color:#fff; border:none; border-radius:999px; padding:11px 16px; font-size:15px; font-weight:800; cursor:pointer; box-shadow:0 4px 14px rgba(0,0,0,.3); font-family:inherit; display:none; white-space:nowrap; animation:fabpulse 2.6s ease-in-out infinite;}
 @keyframes fabpulse{0%,100%{box-shadow:0 4px 14px rgba(0,0,0,.3);} 50%{box-shadow:0 4px 24px rgba(180,83,9,.6);}}
 .backdrop{display:none;}
 .toast{position:fixed; left:50%; bottom:24px; transform:translateX(-50%); background:#292524; color:#fff; padding:10px 18px; border-radius:999px; font-size:14px; z-index:40; opacity:0; pointer-events:none; transition:opacity .25s;}
 .toast.show{opacity:1;}
 footer{text-align:center; color:var(--muted); font-size:13px; padding:20px 14px 40px;}
+footer a{color:var(--maroon); font-weight:700;}
 @media (max-width:900px){
   .layout{grid-template-columns:1fr; padding-bottom:140px;}
   .cart{position:fixed; left:0; right:0; bottom:0; top:auto; z-index:35; max-height:82vh; overflow-y:auto; border-radius:18px 18px 0 0; display:none;}
@@ -182,6 +189,10 @@ footer{text-align:center; color:var(--muted); font-size:13px; padding:20px 14px 
   .fab{display:block;}
   .backdrop{position:fixed; inset:0; background:rgba(0,0,0,.45); z-index:34; display:none;}
   .backdrop.show{display:block;}
+  footer{padding-bottom:88px;}
+}
+@media (max-width:480px){
+  .fab{padding:9px 13px; font-size:13.5px; right:12px; bottom:12px;}
 }
 </style>
 </head>
@@ -314,6 +325,7 @@ footer{text-align:center; color:var(--muted); font-size:13px; padding:20px 14px 
 <section class="intro">
   <h2>জামালপুরে ঘরে তৈরি হোমমেড খাবার</h2>
   <p>সাদিয়া'স ড্রিম ক্যাটারিং সার্ভিসে পাবেন জামালপুরের সেরা হোমমেড খাবার — হাতে তৈরি পাটিসাপটা, পুলি, ভাপা পিঠা, চিকেন ও বিফ বিরিয়ানি, কাচ্চি, তেহারি, মিষ্টান্ন আর স্ন্যাকস। ঘরোয়া স্বাদে পরিষ্কার-পরিচ্ছন্নভাবে তৈরি প্রতিটি খাবার এখন অনলাইনে অর্ডার করুন — দয়াময়ী মোড় থেকে ২ কিলোমিটারের মধ্যে ডেলিভারি মাত্র ৫০ টাকা।</p>
+  <div class="ornament">✦&nbsp;&nbsp;✦&nbsp;&nbsp;✦</div>
 </section>
 <noscript><p style="text-align:center; padding:16px;">অর্ডার করতে আপনার ব্রাউজারে JavaScript চালু করুন।</p></noscript>
 
@@ -357,7 +369,7 @@ footer{text-align:center; color:var(--muted); font-size:13px; padding:20px 14px 
 <button class="fab" id="fabBtn" onclick="toggleCart()">🛒 কার্ট দেখুন (<span id="fabCount">০</span>) • <span id="fabTotal">০ টাকা</span></button>
 <div class="toast" id="toast"></div>
 
-<footer>সাদিয়া'স ড্রিম ক্যাটারিং সার্ভিস • বোষপাড়া, জামালপুর-২০০০ • +880 1783-999949 • <a href="https://www.facebook.com/sadia.anwar.1612" target="_blank" rel="noopener">Facebook: Sadia Anwar</a><br>আপডেট: ২৮ নভেম্বর ২০২৬</footer>
+<footer>সাদিয়া'স ড্রিম ক্যাটারিং সার্ভিস • বোষপাড়া, জামালপুর-২০০০ • +880 1783-999949 • <a href="https://www.facebook.com/sadia.anwar.1612" target="_blank" rel="noopener">Facebook: Sadia Anwar</a><br>আপডেট: ২৮ নভেম্বর ২০২৬<br>Developed by: <a href="https://www.alberunee.me/" target="_blank" rel="noopener">Al Berunee Technology</a></footer>
 
 <script>
 const WA_NUMBER = "8801783999949";
