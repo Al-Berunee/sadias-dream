@@ -60,6 +60,12 @@ header .contact a{color:#fff;}
 .rm{background:none; border:none; color:var(--red); font-size:18px; cursor:pointer; padding:2px 4px;}
 .total-row{display:flex; justify-content:space-between; font-size:18px; font-weight:800; padding:12px 0 4px;}
 .total-row span:last-child{color:var(--maroon);}
+.delivery{border-top:1px dashed var(--line); margin-top:8px; padding-top:10px; display:flex; flex-direction:column; gap:9px;}
+.delivery label{font-size:13.5px; font-weight:700;}
+.delivery select{width:100%; margin-top:4px; padding:9px 10px; font-size:15px; border:2px solid var(--line); border-radius:10px; font-family:inherit; outline:none; background:#fff;}
+.del-row{display:flex; justify-content:space-between; align-items:center; font-size:15px; font-weight:700;}
+.del-row .mini-step b{min-width:80px;}
+.mini-step button:disabled{opacity:.3; cursor:default;}
 .clear-btn{background:none; border:none; color:var(--red); cursor:pointer; font-size:13px; padding:4px 0; font-family:inherit;}
 form.checkout{margin-top:12px; display:flex; flex-direction:column; gap:10px; border-top:2px solid var(--line); padding-top:12px;}
 form.checkout h3{font-size:16px; color:var(--maroon);}
@@ -91,6 +97,7 @@ footer{text-align:center; color:var(--muted); font-size:13px; padding:20px 14px 
   <h1>সাদিয়া'স ড্রিম ক্যাটারিং সার্ভিস</h1>
   <div class="sub">খাবারের মূল্য তালিকা — অর্ডার করুন</div>
   <div class="contact">বোষপাড়া, জামালপুর-২০০০ &nbsp;•&nbsp; মোবাইল: <a href="tel:+8801783999949">+880 1783-999949</a></div>
+  <div class="contact">🚚 ডেলিভারি: দয়াময়ী মোড় থেকে ৪ কিলোমিটারের মধ্যে ৫০ টাকা</div>
   <div><a class="fb-btn" href="https://www.facebook.com/sadia.anwar.1612" target="_blank" rel="noopener">📘 Facebook-এ মেসেজ করুন</a></div>
 </header>
 
@@ -105,7 +112,22 @@ footer{text-align:center; color:var(--muted); font-size:13px; padding:20px 14px 
 <aside class="cart" id="cartPanel">
   <div class="cart-head"><h2>🛒 আপনার কার্ট</h2><button class="cart-close" onclick="toggleCart()" aria-label="কার্ট বন্ধ করুন">✕</button></div>
   <div id="cartItems"></div>
-  <div class="total-row"><span>মোট</span><span id="grandTotal">০ টাকা</span></div>
+  <div class="total-row"><span>আইটেম মোট</span><span id="grandTotal">০ টাকা</span></div>
+  <div class="delivery">
+    <label>ডেলিভারি এলাকা
+      <select id="delArea" onchange="setDeliveryArea(this.value)">
+        <option value="city">দয়াময়ী মোড় থেকে ৪ কিমি-র মধ্যে — ৫০ টাকা</option>
+        <option value="far">দূরবর্তী এলাকা — কাস্টম চার্জ</option>
+      </select>
+    </label>
+    <div class="del-row"><span>ডেলিভারি চার্জ</span>
+      <span class="mini-step">
+        <button id="delMinus" onclick="changeDelivery(-10)">−</button><b id="delChargeText">৫০ টাকা</b><button id="delPlus" onclick="changeDelivery(10)">+</button>
+      </span>
+    </div>
+    <div class="hint">দয়াময়ী মোড় থেকে ৪ কিলোমিটারের মধ্যে ৫০ টাকা। এর বাইরে গেলে দূরত্ব অনুযায়ী চার্জ বেশি হতে পারে — +/− দিয়ে ঠিক করে নিন (সর্বনিম্ন ৫০ টাকা)।</div>
+  </div>
+  <div class="total-row"><span>সর্বমোট</span><span id="finalTotal">০ টাকা</span></div>
   <button class="clear-btn" id="clearBtn" onclick="clearCart()">কার্ট খালি করুন</button>
   <form class="checkout" id="checkoutForm" onsubmit="return confirmOrder(event)">
     <h3>অর্ডারের তথ্য</h3>
@@ -138,6 +160,14 @@ const CATS = [
 let activeCat = "all";
 let cart = {};
 try { cart = JSON.parse(localStorage.getItem("sadiaCartV1") || "{}"); } catch(e){ cart = {}; }
+let deliveryArea = "city";
+let deliveryCharge = 50;
+try {
+  const d = JSON.parse(localStorage.getItem("sadiaDeliveryV1") || "{}");
+  if (d.area === "city" || d.area === "far") deliveryArea = d.area;
+  if (typeof d.charge === "number" && d.charge >= 50) deliveryCharge = d.charge;
+  if (deliveryArea === "city") deliveryCharge = 50;
+} catch(e){}
 
 const BN = {"0":"০","1":"১","2":"২","3":"৩","4":"৪","5":"৫","6":"৬","7":"৭","8":"৮","9":"৯"};
 function bn(n){ return String(n).replace(/[0-9]/g, d => BN[d]); }
@@ -167,6 +197,33 @@ function qtyShort(p, q){
   return bn(q) + (p.unitBn ? " " + p.unitBn : "");
 }
 function saveCart(){ try { localStorage.setItem("sadiaCartV1", JSON.stringify(cart)); } catch(e){} }
+function saveDelivery(){ try { localStorage.setItem("sadiaDeliveryV1", JSON.stringify({area: deliveryArea, charge: deliveryCharge})); } catch(e){} }
+function setDeliveryArea(area){
+  deliveryArea = area;
+  deliveryCharge = (area === "city") ? 50 : Math.max(deliveryCharge, 100);
+  if (area === "far" && deliveryCharge < 100) deliveryCharge = 100;
+  saveDelivery(); updateDeliveryUI(); updateCart();
+}
+function changeDelivery(delta){
+  if (deliveryArea !== "far") return;
+  deliveryCharge = Math.max(50, deliveryCharge + delta);
+  saveDelivery(); updateDeliveryUI(); updateCart();
+}
+function updateDeliveryUI(){
+  const sel = document.getElementById("delArea");
+  if (sel) sel.value = deliveryArea;
+  const txt = document.getElementById("delChargeText");
+  if (txt) txt.textContent = bnMoney(deliveryCharge) + " টাকা";
+  const minus = document.getElementById("delMinus");
+  const plus = document.getElementById("delPlus");
+  if (minus) minus.disabled = (deliveryArea !== "far");
+  if (plus) plus.disabled = (deliveryArea !== "far");
+}
+function finalTotal(){
+  const ids = Object.keys(cart);
+  if (!ids.length) return 0;
+  return cartTotal() + deliveryCharge;
+}
 function cartCount(){ return Object.values(cart).reduce((a,b)=>a+b,0); }
 function cartTotal(){
   let t = 0;
@@ -249,11 +306,15 @@ function updateCart(){
   const box = document.getElementById("cartItems");
   const ids = Object.keys(cart);
   const total = cartTotal();
+  const final = finalTotal();
   document.getElementById("grandTotal").textContent = bnMoney(total) + " টাকা";
+  const ftEl = document.getElementById("finalTotal");
+  if (ftEl) ftEl.textContent = bnMoney(final) + " টাকা";
+  updateDeliveryUI();
   const fc = document.getElementById("fabCount");
   const ft = document.getElementById("fabTotal");
   if (fc) fc.textContent = bn(cartCount());
-  if (ft) ft.textContent = bnMoney(total) + " টাকা";
+  if (ft) ft.textContent = bnMoney(final) + " টাকা";
   document.getElementById("orderBtn").disabled = ids.length === 0;
   document.getElementById("clearBtn").style.display = ids.length ? "inline" : "none";
   if (!ids.length){ box.innerHTML = `<div class="empty">কার্ট খালি। পছন্দের আইটেমের + বাটনে চাপ দিন।</div>`; return; }
@@ -291,7 +352,9 @@ function buildMessage(){
     lines.push(bn(i) + ". " + p.name + " " + qtyLabel(p, q) + " — " + bnMoney(p.price * q) + " টাকা");
   }
   lines.push("");
-  lines.push("মোট: " + bnMoney(cartTotal()) + " টাকা");
+  lines.push("আইটেম মোট: " + bnMoney(cartTotal()) + " টাকা");
+  lines.push("ডেলিভারি চার্জ: " + bnMoney(deliveryCharge) + " টাকা (" + (deliveryArea === "city" ? "দয়াময়ী মোড় থেকে ৪ কিমি-র মধ্যে" : "দূরবর্তী এলাকা") + ")");
+  lines.push("সর্বমোট: " + bnMoney(finalTotal()) + " টাকা");
   lines.push("");
   lines.push("ডেলিভারি নোট: " + (note || "—"));
   return lines.join("\n");
